@@ -1,0 +1,19 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+// ตารางข้อมูลข่าวสารและเอกสาร
+model News {
+  id          String   @id @default(uuid()) // รหัสข่าวสุ่มไม่ซ้ำกัน
+  title       String                        // หัวข้อข่าว
+  content     String                        // เนื้อหาข่าวแบบละเอียด
+  imageUrl    String?                       // URL รูปภาพแนบ (ใส่หรือไม่ใส่ก็ได้)
+  category    String   @default("news")     // หมวดหมู่: news (ข่าว), announcement (ประกาศ), procurement (จัดซื้อ)
+  createdAt   DateTime @default(now())      // วันเวลาที่สร้างข่าวอัตโนมัติ
+  updatedAt   DateTime @updatedAt           // วันเวลาที่อัปเดตล่าสุด
+}
