@@ -9,9 +9,9 @@ interface NewsItem {
   id: string;
   title: string;
   content: string;
-  imageUrl: string | null;
+  image_url: string | null;
   category: string;
-  createdAt: Date;
+  created_at: string;
 }
 
 export default function AdminPage() {
@@ -71,7 +71,7 @@ export default function AdminPage() {
     setEditingNews(item);
     setTitle(item.title);
     setContent(item.content);
-    setImageUrl(item.imageUrl || "");
+    setImageUrl(item.image_url || "");
     setCategory(item.category);
     setStatus({});
   }
@@ -276,8 +276,8 @@ export default function AdminPage() {
                   >
                     {/* รูปพรีวิวเล็กๆ */}
                     <div className="h-16 w-16 rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex-shrink-0">
-                      {item.imageUrl ? (
-                        <img src={item.imageUrl} alt="" className="h-full w-full object-cover" />
+                      {item.image_url ? (
+                        <img src={item.image_url} alt="" className="h-full w-full object-cover" />
                       ) : (
                         <div className="h-full w-full flex items-center justify-center text-[10px] text-slate-600 font-mono">[ NO IMG ]</div>
                       )}
@@ -297,7 +297,7 @@ export default function AdminPage() {
                         </span>
                         <span className="text-[10px] text-slate-500 font-mono flex items-center gap-1">
                           <Calendar size={10} />
-                          {new Date(item.createdAt).toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "2-digit" })}
+                          {new Date(item.created_at).toLocaleDateString("th-TH", { day: "2-digit", month: "short", year: "2-digit" })}
                         </span>
                       </div>
                     </div>

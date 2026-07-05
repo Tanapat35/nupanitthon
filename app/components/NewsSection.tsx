@@ -7,7 +7,7 @@ export default async function NewsSection() {
   const newsItems = allNews.slice(0, 3);
 
   // Helper to format date
-  const formatDate = (date: Date) => {
+  const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("th-TH", {
       year: "numeric",
       month: "long",
@@ -66,9 +66,9 @@ export default async function NewsSection() {
                   className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/30 backdrop-blur-sm shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-[0_10px_30px_rgba(6,182,212,0.15)] flex flex-col h-full"
                 >
                   <div className="overflow-hidden relative h-56 w-full bg-slate-950">
-                    {item.imageUrl ? (
+                    {item.image_url ? (
                       <img
-                        src={item.imageUrl}
+                        src={item.image_url}
                         alt={item.title}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
@@ -85,7 +85,7 @@ export default async function NewsSection() {
                   <div className="p-7 flex flex-col flex-grow">
                     <div className="mb-4 flex items-center gap-2 text-xs font-mono text-slate-500">
                       <CalendarDays size={14} className="text-cyan-400/60" />
-                      {formatDate(item.createdAt)}
+                      {formatDate(item.created_at)}
                     </div>
 
                     <h3 className="text-xl font-bold text-slate-200 group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug">

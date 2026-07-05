@@ -8,9 +8,9 @@ interface NewsItem {
   id: string;
   title: string;
   content: string;
-  imageUrl: string | null;
+  image_url: string | null;
   category: string;
-  createdAt: Date;
+  created_at: string;
 }
 
 interface NewsListProps {
@@ -37,7 +37,7 @@ export default function NewsList({ initialNews }: NewsListProps) {
   });
 
   // Helper to format date
-  const formatDate = (date: Date) => {
+  const formatDate = (date: string) => {
     const d = new Date(date);
     return d.toLocaleDateString("th-TH", {
       year: "numeric",
@@ -104,9 +104,9 @@ export default function NewsList({ initialNews }: NewsListProps) {
               >
                 {/* Image */}
                 <div className="relative h-56 w-full overflow-hidden bg-slate-950">
-                  {item.imageUrl ? (
+                  {item.image_url ? (
                     <img
-                      src={item.imageUrl}
+                      src={item.image_url}
                       alt={item.title}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
@@ -124,7 +124,7 @@ export default function NewsList({ initialNews }: NewsListProps) {
                 <div className="p-7 flex flex-col flex-grow">
                   <div className="mb-4 flex items-center gap-2 text-xs font-mono text-slate-500">
                     <CalendarDays size={14} className="text-cyan-500/60" />
-                    {formatDate(item.createdAt)}
+                    {formatDate(item.created_at)}
                   </div>
 
                   <h3 className="text-xl font-bold text-slate-200 group-hover:text-cyan-400 transition-colors line-clamp-2 leading-snug">

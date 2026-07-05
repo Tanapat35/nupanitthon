@@ -15,7 +15,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
   const newsItem = await getNewsById(newsId);
 
   // Helper to format date
-  const formatDate = (date: Date) => {
+  const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("th-TH", {
       year: "numeric",
       month: "long",
@@ -94,15 +94,15 @@ export default async function NewsDetailPage({ params }: PageProps) {
 
           <div className="flex items-center gap-2 text-xs text-slate-400 mb-8 font-mono border-b border-slate-800 pb-4">
             <Calendar size={14} className="text-cyan-400" />
-            <span>เผยแพร่เมื่อ: {formatDate(newsItem.createdAt)}</span>
+            <span>เผยแพร่เมื่อ: {formatDate(newsItem.created_at)}</span>
           </div>
 
           {/* เนื้อหาข่าว */}
           <div className="space-y-6 text-slate-300 leading-relaxed font-normal text-base">
-            {newsItem.imageUrl && (
+            {newsItem.image_url && (
               <div className="w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 max-h-[450px]">
                 <img
-                  src={newsItem.imageUrl}
+                  src={newsItem.image_url}
                   alt={newsItem.title}
                   className="w-full h-full object-cover"
                 />
